@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Suppliers\Schemas;
 
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class SupplierForm
@@ -10,7 +12,20 @@ class SupplierForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('company_name')
+                    ->required(),
+                TextInput::make('contact_name')
+                    ->required(),
+                TextInput::make('phone')
+                    ->tel()
+                    ->required(),
+                TextInput::make('email')
+                    ->email()
+                    ->default(null),
+                TextInput::make('address')
+                    ->default(null),
+                Toggle::make('status')
+                    ->required(),
             ]);
     }
 }

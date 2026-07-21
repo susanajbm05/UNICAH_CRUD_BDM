@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\PurchaseOrders\Schemas;
 
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class PurchaseOrderForm
@@ -10,7 +12,26 @@ class PurchaseOrderForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('supplier_id')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('user_id')
+                    ->required()
+                    ->numeric(),
+                DatePicker::make('purchase_date')
+                    ->required(),
+                TextInput::make('subtotal')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
+                TextInput::make('tax')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
+                TextInput::make('total')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
             ]);
     }
 }

@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Brands\Schemas;
 
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
 class BrandForm
@@ -10,7 +13,12 @@ class BrandForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('name')
+                    ->required(),
+                Textarea::make('description')
+                    ->default(null),
+                Toggle::make('status')
+                    ->required(),
             ]);
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Sales\Schemas;
 
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class SaleForm
@@ -10,7 +12,26 @@ class SaleForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('customer_id')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('user_id')
+                    ->required()
+                    ->numeric(),
+                DatePicker::make('sale_date')
+                    ->required(),
+                TextInput::make('subtotal')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
+                TextInput::make('tax')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
+                TextInput::make('total')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
             ]);
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\EmployeePositions\Schemas;
 
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class EmployeePositionForm
@@ -10,7 +12,10 @@ class EmployeePositionForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('name')
+                    ->required(),
+                Textarea::make('description')
+                    ->default(null),
             ]);
     }
 }
