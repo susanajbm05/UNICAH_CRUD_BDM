@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProductImages\Schemas;
 
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ProductImagesForm
@@ -10,7 +11,11 @@ class ProductImagesForm
     {
         return $schema
             ->components([
-                //
+                TextInput::make('product_id')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('image')
+                    ->required(),
             ]);
     }
 }
