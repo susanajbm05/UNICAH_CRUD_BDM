@@ -18,7 +18,7 @@ class CustomersTable
             ->columns([
                 TextColumn::make('dni')
                     ->searchable(),
-                TextColumn::make('first_name')
+                TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('last_name')
                     ->searchable(),
