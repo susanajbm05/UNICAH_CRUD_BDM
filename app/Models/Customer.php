@@ -8,7 +8,7 @@ class Customer extends Model
 {
     protected $fillable = [
         'dni',
-        'first_name',
+        'name',
         'last_name',
         'phone',
         'email',
